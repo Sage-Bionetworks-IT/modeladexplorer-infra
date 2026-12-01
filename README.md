@@ -340,14 +340,14 @@ the cluster's ECS events to the `/aws/events/model-ad-<env>/ecs` log group, kept
 - `ECS Deployment State Change`: deployments starting, completing, failing and rolling back
 
 Logs Insights queries are saved in a `model-ad-<env>` folder. The first two are in the monitoring
-stack; the cache clears query is in the `model-ad-<env>-api-next` stack, so it's removed along with api-next:
+stack; the cache clears query is in the `model-ad-<env>-api` stack, so it's removed along with the api:
 
 - `Deploy timeline` (ECS events log group): task status changes per service and task definition.
-  For app, api and api-next, old and new versions both take traffic from when the new task's
+  For app and api, old and new versions both take traffic from when the new task's
   `lastStatus` becomes `RUNNING` until the old task's `desiredStatus` becomes `STOPPED`.
   ECS task events don't include health status.
 - `Deployments and rollbacks` (ECS events log group): deployment state changes per service.
-- `Data release cache clears` (`api-next` container log group): each `api-next` task's
+- `Data release cache clears` (`api` container log group): each `api` task's
   `Initial data ... observed` line at startup, its `... changed ...; clearing caches` line when it
   detects a data release, and its `clearing caches again` line one poll (about a minute) later.
 
