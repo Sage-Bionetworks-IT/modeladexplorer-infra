@@ -12,25 +12,25 @@ def _make_stacks():
     app = cdk.App()
     network_stack = NetworkStack(app, "NetworkStack", vpc_cidr="10.254.192.0/24")
     ecs_stack = EcsStack(app, "EcsStack", vpc=network_stack.vpc, namespace="dev.app.io")
-    api_next_stack = ServiceStack(
+    api_stack = ServiceStack(
         scope=app,
-        construct_id="ApiNextStack",
+        construct_id="ApiStack",
         vpc=network_stack.vpc,
         cluster=ecs_stack.cluster,
         props=ServiceProps(
-            container_name="api-next",
-            container_location="ghcr.io/sage-bionetworks/api-next:1.0",
-            container_port=3334,
+            container_name="api",
+            container_location="ghcr.io/sage-bionetworks/api:1.0",
+            container_port=3333,
         ),
     )
-    add_cache_clear_query(api_next_stack, "app-dev", api_next_stack.log_group)
+    add_cache_clear_query(api_stack, "app-dev", api_stack.log_group)
     monitoring_stack = MonitoringStack(
         scope=app,
         construct_id="MonitoringStack",
         name_prefix="app-dev",
         cluster=ecs_stack.cluster,
     )
-    return monitoring_stack, api_next_stack
+    return monitoring_stack, api_stack
 
 
 def _make_template():
@@ -94,8 +94,8 @@ def test_saved_queries_created():
 
 
 def test_cache_clear_query_in_api_stack():
-    monitoring_stack, api_next_stack = _make_stacks()
-    template = assertions.Template.from_stack(api_next_stack)
+    monitoring_stack, api_stack = _make_stacks()
+    template = assertions.Template.from_stack(api_stack)
     template.has_resource_properties(
         "AWS::Logs::QueryDefinition",
         {
@@ -106,8 +106,8 @@ def test_cache_clear_query_in_api_stack():
             ),
         },
     )
-    # the query lives with api-next, so no stack imports api-next's log group
+    # the query lives with the api, so no stack imports the api's log group
     assert "Outputs" not in template.to_json()
-    assert "ApiNextStack" not in str(
+    assert "ApiStack" not in str(
         assertions.Template.from_stack(monitoring_stack).to_json()
     )

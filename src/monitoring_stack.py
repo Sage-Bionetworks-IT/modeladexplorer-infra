@@ -80,7 +80,7 @@ class MonitoringStack(cdk.Stack):
         # Saved queries, grouped in a folder per environment in the Logs Insights console
         #
         # Task events don't include the task's health status. A Service Connect task (app,
-        # api, api-next: no container health checks) starts taking traffic when it reaches
+        # api: no container health checks) starts taking traffic when it reaches
         # RUNNING, and stops once ECS sets its desired status to STOPPED and drains it.
         logs.QueryDefinition(
             self,
