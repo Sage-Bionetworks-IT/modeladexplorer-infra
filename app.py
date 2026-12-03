@@ -26,7 +26,7 @@ match environment:
             "CERTIFICATE_ID": "0983d5d7-6480-4292-b4bc-947712f248b0",
             "TAGS": {"CostCenter": "Model AD-UCI / 123300", "Environment": "prod"},
             "AUTO_SCALE_CAPACITY": {"min": 2, "max": 4},
-            "GHCR_PACKAGE_VERSION": "1.1.0-rc4",
+            "GHCR_PACKAGE_VERSION": "1.1.1-rc1",
             "REDIRECT_FROM_HOSTNAME": "prod.modeladexplorer.org",
             "GTM_ENABLED": "true",
             "GTM_CONTAINER_ID": "GTM-K5BLKJH5",
